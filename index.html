@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Valentine💖</title>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb);
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      position: relative;
+      text-align: center;
+      transition: opacity 0.6s ease;
+    }
+
+    /* Floating background hearts */
+    .heart {
+      position: absolute;
+      color: #ff4d88;
+      animation: floatUp 8s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh); opacity:0; }
+      20% { opacity:1; }
+      100% { transform: translateY(-10vh); opacity:0; }
+    }
+
+    /* Falling heavy hearts */
+    .falling-heart {
+      position: fixed;
+      top: -20px;
+      animation: fall linear forwards;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0.95;
+      }
+    }
+
+    .wrapper {
+      position:absolute;
+      top:50%;
+      left:50%;
+      transform:translate(-50%,-50%);
+      width:420px;
+      z-index:2;
+    }
+
+    .box {
+      background:white;
+      border-radius:20px;
+      padding:30px;
+      margin-bottom:20px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .question {
+      font-size:28px;
+      color:#b30059;
+    }
+
+    button {
+      border:none;
+      border-radius:14px;
+      cursor:pointer;
+    }
+
+    #yes {
+      font-size:26px;
+      padding:18px 45px;
+      background:#ff4d88;
+      color:white;
+    }
+
+    #no {
+      font-size:20px;
+      padding:10px 25px;
+      background:#e60026;
+      color:white;
+      position:absolute;
+      left:60%;
+      top:55%;
+      transition:0.35s;
+      z-index:3;
+    }
+
+    /* Popup */
+    .popup-overlay {
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background:rgba(0,0,0,0.4);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      visibility:hidden;
+      opacity:0;
+      transition:0.3s;
+      z-index:100;
+    }
+
+    .popup-overlay.show {
+      visibility:visible;
+      opacity:1;
+    }
+
+    .popup {
+      background:white;
+      padding:30px 40px;
+      border-radius:20px;
+      box-shadow:0 15px 30px rgba(0,0,0,0.3);
+      text-align:center;
+      animation: pop 0.4s ease;
+    }
+
+    @keyframes pop {
+      0% { transform:scale(0.7); opacity:0; }
+      100% { transform:scale(1); opacity:1; }
+    }
+
+    .popup button {
+      margin-top:15px;
+      padding:8px 20px;
+      background:#ff4d88;
+      color:white;
+      font-size:14px;
+      border-radius:10px;
+    }
+
+    /* Love Page */
+    .love-container {
+      min-height:100vh;
+      padding:60px 20px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb);
+    }
+
+    .bear {
+      width:250px;
+      border-radius:20px;
+      margin-bottom:15px;
+    }
+
+    .love-box {
+      background:white;
+      padding:30px 50px;
+      border-radius:20px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .gift-box {
+      margin-top:80px;
+      background:white;
+      padding:15px 35px;
+      border-radius:15px;
+      box-shadow:0 8px 18px rgba(0,0,0,0.2);
+      font-size:18px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .gift-box:hover {
+      transform:scale(1.05);
+      background:#ffe6f0;
+    }
+
+    /* Letter */
+    .letter-container {
+      min-height:100vh;
+      padding:60px 20px;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb);
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+    }
+
+    .letter {
+      width:90%;
+      max-width:650px;
+      background:white;
+      padding:40px;
+      border-radius:20px;
+      box-shadow:0 15px 30px rgba(0,0,0,0.3);
+      text-align:left;
+      line-height:1.8;
+      font-size:18px;
+      white-space:pre-wrap;
+    }
+  </style>
+</head>
+<body>
+
+<div class="popup-overlay" id="popup">
+  <div class="popup">
+    <h3 id="popupText"></h3>
+    <button onclick="closePopup()">Okayyy 💖</button>
+  </div>
+</div>
+
+<script>
+for (var i=0;i<20;i++){
+  var h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(14+Math.random()*24)+"px";
+  h.style.animationDelay=Math.random()*8+"s";
+  document.body.appendChild(h);
+}
+</script>
+
+<div class="wrapper">
+  <div class="box">
+    <div class="question">Will You Be My Valentine? 💝</div>
+  </div>
+  <div class="box">
+    <button id="yes" onclick="startLove()">Yes 💗</button>
+  </div>
+</div>
+
+<button id="no" onmouseover="hoverNo()">No 💔</button>
+
+<script>
+let hoverCount = 0;
+let fakeOut = true;
+
+function showPopup(message){
+  document.getElementById("popupText").innerText = message;
+  document.getElementById("popup").classList.add("show");
+}
+
+function closePopup(){
+  document.getElementById("popup").classList.remove("show");
+}
+
+function hoverNo(){
+  const noBtn = document.getElementById("no");
+  hoverCount++;
+
+  if(hoverCount === 1){
+    showPopup("You know there is a Yes button on the side right??👀");
+  }
+  if(hoverCount === 3){
+    showPopup("Just Press the Yes button!!🙃");
+  }
+  if(hoverCount === 5){
+    showPopup("You really wanna press that No button? I seee🥰");
+  }
+
+  if(fakeOut){
+    noBtn.style.left="52%";
+    noBtn.style.top="48%";
+    fakeOut=false;
+    return;
+  }
+
+  const x=Math.random()*(window.innerWidth-noBtn.offsetWidth);
+  const y=Math.random()*(window.innerHeight-noBtn.offsetHeight);
+  noBtn.style.left=x+"px";
+  noBtn.style.top=y+"px";
+}
+
+/* MASSIVE HEART RAIN */
+function startLove(){
+
+  const interval = setInterval(function(){
+
+    for(let i = 0; i < 6; i++){   // 6 hearts per burst 😭❤️
+
+      const heart = document.createElement("div");
+      heart.className = "falling-heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (30 + Math.random()*50) + "px";
+      heart.style.animationDuration = (2 + Math.random()*2) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 4000);
+    }
+
+  }, 60);  // faster spawn
+
+  setTimeout(()=> clearInterval(interval), 3000);
+
+  document.body.style.opacity = "0";
+
+  setTimeout(() => {
+    showLove();
+    document.body.style.opacity = "1";
+  }, 600);
+}
+
+function showLove(){
+  document.body.style.overflow="auto";
+  document.body.innerHTML = `
+    <div class="love-container">
+      <img src="teddy.gif" class="bear">
+      <div class="love-box">
+        <h1>Awwwww🥹</h1>
+        <p>I Knew You’d Say Yesss😭🫶✨</p>
+      </div>
+      <div class="gift-box" onclick="openLetter()">Open This 💌</div>
+    </div>
+  `;
+}
+
+function openLetter(){
+  document.body.style.opacity = "0";
+
+  setTimeout(() => {
+    showLetter();
+    document.body.style.opacity = "1";
+  }, 600);
+}
+
+function showLetter(){
+  document.body.innerHTML = `
+    <div class="letter-container">
+      <div class="letter" id="typedLetter"></div>
+    </div>
+  `;
+
+  const text = `To the woman who owns my heart ❤️
+
+Uhmmm….. I don't even know where to start from. 
+First of all, 
+
+Happy Valentine’s Dayy Babyyyy👀💋❣️🌸🌷🎀🧿✨
+
+The first time I saw you and your pretttyyy eyess, I immediately fell in Love with you.👀😭
+Honestly, I don't even have words to explain how much I Lovee You and how much you mean to me.🥹
+
+You are the most kindest, sweetest, gorgeous and most understanding person I have ever met in my entire life.
+Your smile, eyes, everything about you is Perfectt.💗✨
+The way you care for me and love me, you make me feel safe, loved and understood.🥹🫶🏻💫
+
+I Love You more than anything in the world. More than even words can describe.😭😭❤️🎀✨
+
+I Lovee you every second, every minute, every day of my life.🫶🏻✨
+I promise I will always take care of you.
+I will always be there for you even on your bad days. I will always stand by you, support you, and protect you.🫂✨💕
+
+I am soo grateful you came into my lifee😭🍀💫
+I want to be with you Today, Tomorrow and for the rest of my life. So I can spend the rest of my life smiling, laughing and be happy with you.
+
+I Loveee Youu Sooo Muchhh Kukuuuu😭💋💕🧿🌸🎀✨
+
+Forever Yours💌
+Kichuuu👀🐣💋✨`;
+
+  let i = 0;
+  function typeWriter(){
+    if(i < text.length){
+      document.getElementById("typedLetter").innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typeWriter, 35);
+    }
+  }
+
+  typeWriter();
+}
+</script>
+
+</body>
+</html>
